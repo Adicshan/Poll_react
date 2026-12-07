@@ -8,7 +8,7 @@ function App() {
 
     // Run once when the page loads: get the saved counts from the backend
     useEffect(() => {
-        fetch('/api/votes')
+        fetch('https://poll-react.onrender.com/api/votes')
             .then(res => res.json())
             .then(data => {
                 setFavour(data.favour);
@@ -20,7 +20,7 @@ function App() {
     // Send a vote ("favour" or "against") and show the new counts
     async function vote(option) {
         try {
-            const res = await fetch('/api/vote', {
+            const res = await fetch('https://poll-react.onrender.com/api/vote', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ option: option })
